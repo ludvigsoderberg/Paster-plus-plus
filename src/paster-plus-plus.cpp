@@ -340,8 +340,15 @@ HotKey_handler::HotKey_handler() {
                 force_eng_kbd_layout();
                 Sleep(500);
                 for (int i = 0; i < clipboard->GetClipBoardSize(); i++) {
+                    char ch = clipboard->GetNextChar();
                     progress_bar->Update(i, (int) clipboard->GetClipBoardSize());
-                    kbdEmulator->SendKey(clipboard->GetNextChar());
+                    
+                    if (ch == '\n') {
+                        kbdEmulator->SendScanCode(0x1C); 
+                        kbdEmulator->SendScanCode(0x1C, KEYEVENTF_KEYUP); 
+                    } else {
+                        kbdEmulator->SendKey(ch);
+                    }
                 }
 
                 progress_bar->Reset();
